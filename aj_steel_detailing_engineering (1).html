@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Steel Detailing & Engineering | Symbol of Trust</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Oswald (Display), Montserrat (Headings), Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0D10',
+                        charcoal: '#12161C',
+                        steel: '#1C222B',
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Oswald', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Industrial Grid & Blueprint Background */
+        .blueprint-bg {
+            background-color: #0B0D10;
+            background-image: 
+                linear-gradient(rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(245, 158, 11, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .steel-gradient-text {
+            background: linear-gradient(180deg, #FFFFFF 0%, #9CA3AF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-glow {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .card-glow:hover {
+            border-color: rgba(245, 158, 11, 0.45);
+            box-shadow: 0 12px 30px -10px rgba(245, 158, 11, 0.18);
+            transform: translateY(-4px);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            color: #0B0D10;
+            font-weight: 700;
+            border-color: #F59E0B;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0B0D10; }
+        ::-webkit-scrollbar-thumb { background: #2D3542; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
+    </style>
+</head>
+<body class="bg-obsidian text-gray-200 font-sans antialiased selection:bg-gold-500 selection:text-obsidian overflow-x-hidden">
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/85 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="relative w-12 h-12 flex items-center justify-center rounded-lg bg-gradient-to-br from-charcoal to-steel border border-gold-500/40 shadow-lg group-hover:border-gold-400 transition">
+                        <span class="font-display font-bold text-2xl tracking-tighter gold-gradient-text">AJ</span>
+                        <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-gold-500 rounded-sm rotate-45"></div>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-heading font-extrabold text-sm sm:text-base tracking-wide text-white">AJ STEEL DETAILING</div>
+                        <div class="text-[10px] sm:text-xs font-medium tracking-widest text-gold-500 uppercase">&amp; Engineering</div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+                    <a href="#about" class="hover:text-gold-400 transition">About</a>
+                    <a href="#pillars" class="hover:text-gold-400 transition">Pillars &amp; USP</a>
+                    <a href="#services" class="hover:text-gold-400 transition">Services</a>
+                    <a href="#projects" class="hover:text-gold-400 transition">Projects</a>
+                    <a href="#team" class="hover:text-gold-400 transition">Team</a>
+                    <a href="#qaqc" class="hover:text-gold-400 transition">QA/QC</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian font-bold hover:from-gold-400 hover:to-gold-500 transition shadow-lg shadow-gold-500/20">
+                        Request a Quote
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg bg-charcoal border border-white/10 text-gray-200 hover:text-gold-400">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-charcoal border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
+            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-lg hover:bg-steel text-gray-200">About &amp; Portfolio</a>
+            <a href="#pillars" class="mobile-link block px-4 py-2.5 rounded-lg hover:bg-steel text-gray-200">Four Pillars &amp; USP</a>
+            <a href="#services" class="mobile-link block px-4 py-2.5 rounded-lg hover:bg-steel text-gray-200">Services</a>
+            <a href="#software" class="mobile-link block px-4 py-2.5 rounded-lg hover:bg-steel text-gray-200">Software Expertise</a>
+            <a href="#projects" class="mobile-link block px-4 py-2.5 rounded-lg hover:bg-steel text-gray-200">Project Experience</a>
+            <a href="#team" class="mobile-link block px-4 py-2.5 rounded-lg hover:bg-steel text-gray-200">Executive Team</a>
+            <a href="#qaqc" class="mobile-link block px-4 py-2.5 rounded-lg hover:bg-steel text-gray-200">QA/QC &amp; Security</a>
+            <a href="#contact" class="mobile-link block mt-2 px-4 py-3 rounded-lg bg-gold-500 text-obsidian font-bold text-center">Request a Quote</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 blueprint-bg overflow-hidden">
+        <!-- Ambient Glow Orbs -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Trust Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal/90 border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-6">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Symbol of Trust</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight uppercase leading-[1.08] mb-5">
+                    <span class="steel-gradient-text">AJ Steel Detailing</span><br>
+                    <span class="gold-gradient-text">&amp; Engineering</span>
+                </h1>
+
+                <!-- Tagline -->
+                <p class="font-heading font-semibold text-base sm:text-xl text-gold-400/95 tracking-wide mb-4">
+                    Steel Structure Modeling, Detailing &amp; Checking Solutions
+                </p>
+
+                <!-- Subheadline -->
+                <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                    High-precision steel modeling, detailing, and checking services for industrial, PEB, commercial, infrastructure, and miscellaneous steel projects worldwide.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian font-heading font-bold text-sm sm:text-base uppercase tracking-wider hover:from-gold-400 hover:to-gold-500 transition shadow-xl shadow-gold-500/20 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-signature"></i>
+                        Request a Quote
+                    </a>
+                    <a href="#projects" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-charcoal border border-white/15 text-white font-heading font-bold text-sm sm:text-base uppercase tracking-wider hover:border-gold-500/60 hover:bg-steel transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-diagram-project text-gold-400"></i>
+                        Explore Projects
+                    </a>
+                </div>
+            </div>
+
+            <!-- Key Quick Stats Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-charcoal/90 backdrop-blur border border-white/10 rounded-2xl p-6 text-center card-glow">
+                    <div class="font-display font-bold text-3xl sm:text-4xl gold-gradient-text mb-1">
+                        <span class="counter" data-target="10">0</span>+
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium text-gray-300 uppercase tracking-wider">Dedicated Specialists</div>
+                </div>
+                <div class="bg-charcoal/90 backdrop-blur border border-white/10 rounded-2xl p-6 text-center card-glow">
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-white mb-1 pt-1">
+                        LOD 300 / 400 / 500
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium text-gray-300 uppercase tracking-wider">BIM Modeling Capability</div>
+                </div>
+                <div class="bg-charcoal/90 backdrop-blur border border-white/10 rounded-2xl p-6 text-center card-glow">
+                    <div class="font-display font-bold text-3xl sm:text-4xl gold-gradient-text mb-1">
+                        <span class="counter" data-target="5">0</span>+
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium text-gray-300 uppercase tracking-wider">Int'l Codes (AISC/BS/IS/AS/EN)</div>
+                </div>
+                <div class="bg-charcoal/90 backdrop-blur border border-white/10 rounded-2xl p-6 text-center card-glow">
+                    <div class="font-display font-bold text-3xl sm:text-4xl gold-gradient-text mb-1">
+                        <span class="counter" data-target="100">0</span>%
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium text-gray-300 uppercase tracking-wider">Fabrication-Ready</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT US & COMPANY PORTFOLIO -->
+    <section id="about" class="py-20 bg-charcoal border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold-500 font-heading font-bold text-xs uppercase tracking-[0.2em]">Company Profile</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase mt-2">About Us &amp; Portfolio</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Overview, Vision, Mission -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="bg-obsidian/80 p-7 rounded-2xl border border-white/10 card-glow">
+                        <h3 class="font-heading font-bold text-xl text-white flex items-center gap-3 mb-4">
+                            <i class="fa-solid fa-industry text-gold-500"></i>
+                            Company Overview
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed mb-3">
+                            We are a specialized engineering service provider delivering high-precision steel modeling, detailing, and checking services for industrial, PEB, commercial, infrastructure, and miscellaneous steel projects.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed">
+                            With a strong focus on constructability, accuracy, and timely delivery, we support fabricators, EPC contractors, and structural consultants across global markets. Our detailing methodology is based on approved codes, project specifications, and client standards, ensuring fabrication-ready and erection-friendly deliverables.
+                        </p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="bg-obsidian/80 p-6 rounded-2xl border border-white/10 card-glow">
+                            <div class="w-11 h-11 rounded-xl bg-gold-500/15 flex items-center justify-center text-gold-400 mb-4">
+                                <i class="fa-solid fa-eye text-xl"></i>
+                            </div>
+                            <h4 class="font-heading font-bold text-lg text-white mb-2">Our Vision</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                To be a globally trusted partner in steel detailing and engineering services by delivering intelligent, accurate, and value-driven solutions.
+                            </p>
+                        </div>
+
+                        <div class="bg-obsidian/80 p-6 rounded-2xl border border-white/10 card-glow">
+                            <div class="w-11 h-11 rounded-xl bg-gold-500/15 flex items-center justify-center text-gold-400 mb-4">
+                                <i class="fa-solid fa-bullseye text-xl"></i>
+                            </div>
+                            <h4 class="font-heading font-bold text-lg text-white mb-2">Our Mission</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                To provide world-class 3D modeling, steel detailing, and QA/QC checking services that enhance fabrication productivity, minimize rework, and ensure successful project execution.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mission Statement for Project Delivery -->
+                    <div class="bg-gradient-to-r from-gold-500/15 via-charcoal to-obsidian p-6 rounded-2xl border-l-4 border-gold-500">
+                        <div class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">Mission Statement for Project Delivery</div>
+                        <p class="text-white font-medium italic">
+                            "To deliver technically sound, error-free, and fabrication-ready detailing solutions that add measurable value to every project."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Company Credentials Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-obsidian rounded-2xl border border-gold-500/30 overflow-hidden shadow-2xl">
+                        <div class="bg-gradient-to-r from-steel to-charcoal px-6 py-5 border-b border-white/10 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-heading font-bold text-lg text-white uppercase tracking-wide">Company Credentials</h3>
+                                <p class="text-xs text-gold-400">Official Registration Details</p>
+                            </div>
+                            <i class="fa-solid fa-certificate text-2xl text-gold-500"></i>
+                        </div>
+                        <div class="p-6 divide-y divide-white/10 text-sm">
+                            <div class="py-3.5 flex justify-between gap-4">
+                                <span class="text-gray-400">Company Name</span>
+                                <span class="text-white font-semibold text-right">AJ Steel Detailing &amp; Engineering</span>
+                            </div>
+                            <div class="py-3.5 flex justify-between gap-4">
+                                <span class="text-gray-400">Business Type</span>
+                                <span class="text-white font-semibold text-right">Steel Modeling &amp; Detailing</span>
+                            </div>
+                            <div class="py-3.5 flex justify-between gap-4">
+                                <span class="text-gray-400">Managing Director</span>
+                                <span class="text-gold-400 font-bold text-right">Jitendra Kashyap</span>
+                            </div>
+                            <div class="py-3.5 flex justify-between gap-4">
+                                <span class="text-gray-400">Legal Status</span>
+                                <span class="text-white font-semibold text-right">Proprietor</span>
+                            </div>
+                            <div class="py-3.5 flex justify-between gap-4">
+                                <span class="text-gray-400">Total Manpower</span>
+                                <span class="text-white font-semibold text-right">10 Specialists</span>
+                            </div>
+                            <div class="py-3.5 flex justify-between gap-4">
+                                <span class="text-gray-400">PAN No.</span>
+                                <span class="font-mono text-gray-200 bg-steel px-2.5 py-0.5 rounded border border-white/10">EURPK4750E</span>
+                            </div>
+                            <div class="py-3.5 flex justify-between gap-4">
+                                <span class="text-gray-400">GST No.</span>
+                                <span class="font-mono text-gray-200 bg-steel px-2.5 py-0.5 rounded border border-white/10">09EURPK4750E3Z6</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FOUR PILLARS & USP -->
+    <section id="pillars" class="py-20 bg-obsidian blueprint-bg border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold-500 font-heading font-bold text-xs uppercase tracking-[0.2em]">Why Choose Us</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase mt-2">Four Pillars &amp; USP</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-7">
+                <!-- Pillar 1: Our Team -->
+                <div class="bg-charcoal p-7 rounded-2xl card-glow flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-users-gear text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-3">Our Team</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Supported by an experienced workforce following structured workflows with defined responsibility at every stage:
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-gray-300 mt-auto">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold-500 mt-1"></i>Tekla Structures Modelers</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold-500 mt-1"></i>Steel &amp; Connection Detailers</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold-500 mt-1"></i>Dedicated QA/QC Checkers</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold-500 mt-1"></i>Compliance with AISC / BS / IS / AS / EN</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-gold-500 mt-1"></i>Fabrication-friendly &amp; on-time outputs</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 2: USP -->
+                <div class="bg-charcoal p-7 rounded-2xl border border-gold-500/40 shadow-lg shadow-gold-500/10 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500 text-obsidian flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-award text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-3">Unique Selling Proposition</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-200">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-star text-gold-400 mt-1"></i>Integrated modeling, detailing &amp; checking workflow</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-star text-gold-400 mt-1"></i>LOD 300 / LOD 400 / LOD 500 capability</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-star text-gold-400 mt-1"></i>Clash-free and fully coordinated 3D models</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-star text-gold-400 mt-1"></i>Constructability-focused connection detailing</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-star text-gold-400 mt-1"></i>Client-specific customized standards</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-star text-gold-400 mt-1"></i>Multi-level QA/QC system</li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-star text-gold-400 mt-1"></i>Minimum RFI generation via intelligent detailing</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 3: Core Values -->
+                <div class="bg-charcoal p-7 rounded-2xl card-glow flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-gem text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-3">Our Core Values</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Built on integrity and engineering discipline, every project reflects our unwavering commitment to excellence:
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-300 mt-auto">
+                        <li class="flex items-center gap-3 p-2.5 rounded-lg bg-obsidian/70 border border-white/5">
+                            <i class="fa-solid fa-crosshairs text-gold-500 w-5 text-center"></i> Quality &amp; Accuracy
+                        </li>
+                        <li class="flex items-center gap-3 p-2.5 rounded-lg bg-obsidian/70 border border-white/5">
+                            <i class="fa-solid fa-clock text-gold-500 w-5 text-center"></i> Commitment to Schedule
+                        </li>
+                        <li class="flex items-center gap-3 p-2.5 rounded-lg bg-obsidian/70 border border-white/5">
+                            <i class="fa-solid fa-handshake text-gold-500 w-5 text-center"></i> Transparency &amp; Coordination
+                        </li>
+                        <li class="flex items-center gap-3 p-2.5 rounded-lg bg-obsidian/70 border border-white/5">
+                            <i class="fa-solid fa-face-smile text-gold-500 w-5 text-center"></i> Client Satisfaction
+                        </li>
+                        <li class="flex items-center gap-3 p-2.5 rounded-lg bg-obsidian/70 border border-white/5">
+                            <i class="fa-solid fa-arrow-trend-up text-gold-500 w-5 text-center"></i> Continuous Improvement
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE SERVICES SECTION -->
+    <section id="services" class="py-20 bg-charcoal border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-gold-500 font-heading font-bold text-xs uppercase tracking-[0.2em]">End-to-End Capabilities</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase mt-2">Our Services</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Interactive Tab Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="switchServiceTab('detailing')" id="tab-detailing" class="service-tab tab-active px-6 py-3 rounded-xl border border-white/10 text-sm font-heading font-semibold uppercase tracking-wide transition">
+                    <i class="fa-solid fa-compass-drafting mr-2"></i>5.1 Steel Detailing
+                </button>
+                <button onclick="switchServiceTab('modeling')" id="tab-modeling" class="service-tab bg-obsidian text-gray-300 px-6 py-3 rounded-xl border border-white/10 text-sm font-heading font-semibold uppercase tracking-wide hover:border-gold-500/50 transition">
+                    <i class="fa-solid fa-cubes mr-2"></i>5.2 3D Modeling
+                </button>
+                <button onclick="switchServiceTab('connection')" id="tab-connection" class="service-tab bg-obsidian text-gray-300 px-6 py-3 rounded-xl border border-white/10 text-sm font-heading font-semibold uppercase tracking-wide hover:border-gold-500/50 transition">
+                    <i class="fa-solid fa-link mr-2"></i>5.3 Connection Detailing
+                </button>
+                <button onclick="switchServiceTab('qaqc-service')" id="tab-qaqc-service" class="service-tab bg-obsidian text-gray-300 px-6 py-3 rounded-xl border border-white/10 text-sm font-heading font-semibold uppercase tracking-wide hover:border-gold-500/50 transition">
+                    <i class="fa-solid fa-clipboard-check mr-2"></i>5.4 QA/QC &amp; Checking
+                </button>
+            </div>
+
+            <!-- Tab Content Container -->
+            <div class="bg-obsidian rounded-2xl border border-white/10 p-6 sm:p-10 shadow-2xl min-h-[280px]">
+                <!-- Panel 1: Steel Detailing -->
+                <div id="panel-detailing" class="service-panel">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="md:w-1/3">
+                            <span class="text-gold-500 font-mono text-xs font-bold">SERVICE 5.1</span>
+                            <h3 class="font-display font-bold text-3xl text-white uppercase mt-1 mb-3">Steel Detailing</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Precision shop and erection documentation designed for seamless fabrication shop floor execution and fast site assembly.</p>
+                        </div>
+                        <div class="md:w-2/3 grid sm:grid-cols-2 gap-4 w-full">
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>GA Drawings</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Fabrication / Shop Drawings</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Erection Drawings</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Single Part &amp; Assembly Drawings</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Anchor Bolt Setting Plans</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Bolt Summary &amp; Material Take-Off</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: 3D Modeling -->
+                <div id="panel-modeling" class="service-panel hidden">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="md:w-1/3">
+                            <span class="text-gold-500 font-mono text-xs font-bold">SERVICE 5.2</span>
+                            <h3 class="font-display font-bold text-3xl text-white uppercase mt-1 mb-3">3D Modeling</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Intelligent, clash-free BIM structural models supporting LOD 300, 400, and 500 across industrial and commercial sectors.</p>
+                        </div>
+                        <div class="md:w-2/3 grid sm:grid-cols-2 gap-4 w-full">
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Structural Steel Modeling</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Miscellaneous Steel Modeling</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>PEB Detailing</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>As-Built Modeling</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>BIM Coordination</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Connection Detailing -->
+                <div id="panel-connection" class="service-panel hidden">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="md:w-1/3">
+                            <span class="text-gold-500 font-mono text-xs font-bold">SERVICE 5.3</span>
+                            <h3 class="font-display font-bold text-3xl text-white uppercase mt-1 mb-3">Connection Detailing</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Constructability-focused steel connections engineered for safety, economy, and smooth erection in the field.</p>
+                        </div>
+                        <div class="md:w-2/3 grid sm:grid-cols-2 gap-4 w-full">
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Standard &amp; Non-Standard Connections</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Client-Specific Connection Libraries</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3 sm:col-span-2"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Erection-Oriented Connection Detailing</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 4: QA/QC & Checking -->
+                <div id="panel-qaqc-service" class="service-panel hidden">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="md:w-1/3">
+                            <span class="text-gold-500 font-mono text-xs font-bold">SERVICE 5.4</span>
+                            <h3 class="font-display font-bold text-3xl text-white uppercase mt-1 mb-3">QA/QC &amp; Checking</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Rigorous multi-stage verification and audit procedures to minimize RFIs and guarantee zero fabrication rework.</p>
+                        </div>
+                        <div class="md:w-2/3 grid sm:grid-cols-2 gap-4 w-full">
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Model Checking</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Drawing Checking</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>RFI Management</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Revision Control</span></div>
+                            <div class="p-4 rounded-xl bg-charcoal border border-white/5 flex items-center gap-3 sm:col-span-2"><i class="fa-solid fa-circle-check text-gold-500"></i><span>Final Submission Audit</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SOFTWARE EXPERTISE -->
+    <section id="software" class="py-16 bg-obsidian border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-gold-500 font-heading font-bold text-xs uppercase tracking-[0.2em]">Technology Stack</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-2">Software Expertise</h2>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="px-6 py-3.5 rounded-xl bg-charcoal border border-gold-500/30 text-white font-heading font-semibold text-sm flex items-center gap-2.5 card-glow">
+                    <i class="fa-solid fa-cube text-gold-400"></i> Tekla Structures
+                </div>
+                <div class="px-6 py-3.5 rounded-xl bg-charcoal border border-white/10 text-white font-heading font-semibold text-sm flex items-center gap-2.5 card-glow">
+                    <i class="fa-solid fa-drafting-compass text-gold-400"></i> AutoCAD
+                </div>
+                <div class="px-6 py-3.5 rounded-xl bg-charcoal border border-white/10 text-white font-heading font-semibold text-sm flex items-center gap-2.5 card-glow">
+                    <i class="fa-solid fa-layer-group text-gold-400"></i> SP3D
+                </div>
+                <div class="px-6 py-3.5 rounded-xl bg-charcoal border border-white/10 text-white font-heading font-semibold text-sm flex items-center gap-2.5 card-glow">
+                    <i class="fa-solid fa-diagram-next text-gold-400"></i> Aveva E3D
+                </div>
+                <div class="px-6 py-3.5 rounded-xl bg-charcoal border border-white/10 text-white font-heading font-semibold text-sm flex items-center gap-2.5 card-glow">
+                    <i class="fa-solid fa-shapes text-gold-400"></i> Solidworks
+                </div>
+                <div class="px-6 py-3.5 rounded-xl bg-charcoal border border-white/10 text-white font-heading font-semibold text-sm flex items-center gap-2.5 card-glow">
+                    <i class="fa-solid fa-vector-square text-gold-400"></i> Catia
+                </div>
+                <div class="px-6 py-3.5 rounded-xl bg-charcoal border border-white/10 text-white font-heading font-semibold text-sm flex items-center gap-2.5 card-glow">
+                    <i class="fa-solid fa-eye text-gold-400"></i> Navisworks
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PROJECT EXPERIENCE -->
+    <section id="projects" class="py-20 bg-charcoal border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-gold-500 font-heading font-bold text-xs uppercase tracking-[0.2em]">Proven Track Record</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase mt-2">Project Experience</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <button onclick="filterProjects('all')" class="proj-filter tab-active px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider border border-white/10 transition">All Projects (6)</button>
+                <button onclick="filterProjects('industrial')" class="proj-filter bg-obsidian text-gray-300 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider border border-white/10 hover:border-gold-500/50 transition">Cement &amp; Refinery</button>
+                <button onclick="filterProjects('peb')" class="proj-filter bg-obsidian text-gray-300 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider border border-white/10 hover:border-gold-500/50 transition">PEB &amp; Warehouse</button>
+            </div>
+
+            <!-- Styled Responsive Project Table -->
+            <div class="bg-obsidian rounded-2xl border border-white/10 overflow-hidden shadow-2xl mb-14">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-steel text-gold-400 font-heading text-xs uppercase tracking-wider border-b border-white/10">
+                                <th class="px-6 py-4">#</th>
+                                <th class="px-6 py-4">Client</th>
+                                <th class="px-6 py-4">Client Project</th>
+                                <th class="px-6 py-4">Design Consultancy</th>
+                                <th class="px-6 py-4 text-right">Scope</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-sm">
+                            <tr class="project-row hover:bg-charcoal/80 transition" data-category="industrial">
+                                <td class="px-6 py-4 font-mono text-gray-500">01</td>
+                                <td class="px-6 py-4 font-semibold text-white">Shri Bhagwati Machines Pvt. Ltd.</td>
+                                <td class="px-6 py-4 text-gray-300">JSW Cement Plant</td>
+                                <td class="px-6 py-4 text-gray-400">Holtech</td>
+                                <td class="px-6 py-4 text-right"><span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 font-semibold text-xs">1000 MT</span></td>
+                            </tr>
+                            <tr class="project-row hover:bg-charcoal/80 transition" data-category="peb">
+                                <td class="px-6 py-4 font-mono text-gray-500">02</td>
+                                <td class="px-6 py-4 font-semibold text-white">Cadeploy Engineering Pvt. Ltd.</td>
+                                <td class="px-6 py-4 text-gray-300">Canadian</td>
+                                <td class="px-6 py-4 text-gray-400">Cadeploye</td>
+                                <td class="px-6 py-4 text-right"><span class="inline-block px-3 py-1 rounded-full bg-white/10 text-gray-200 font-semibold text-xs">2 Nos PEB Building</span></td>
+                            </tr>
+                            <tr class="project-row hover:bg-charcoal/80 transition" data-category="peb">
+                                <td class="px-6 py-4 font-mono text-gray-500">03</td>
+                                <td class="px-6 py-4 font-semibold text-white">Cadeploy Engineering Pvt. Ltd.</td>
+                                <td class="px-6 py-4 text-gray-300">American Western Steel</td>
+                                <td class="px-6 py-4 text-gray-400">Cadeploye</td>
+                                <td class="px-6 py-4 text-right"><span class="inline-block px-3 py-1 rounded-full bg-white/10 text-gray-200 font-semibold text-xs">2 Nos PEB Building</span></td>
+                            </tr>
+                            <tr class="project-row hover:bg-charcoal/80 transition" data-category="peb">
+                                <td class="px-6 py-4 font-mono text-gray-500">04</td>
+                                <td class="px-6 py-4 font-semibold text-white">Cadeploy Engineering Pvt. Ltd.</td>
+                                <td class="px-6 py-4 text-gray-300">Siscorp Structures</td>
+                                <td class="px-6 py-4 text-gray-400">Cadeploye</td>
+                                <td class="px-6 py-4 text-right"><span class="inline-block px-3 py-1 rounded-full bg-white/10 text-gray-200 font-semibold text-xs">1 Warehouse</span></td>
+                            </tr>
+                            <tr class="project-row hover:bg-charcoal/80 transition" data-category="industrial">
+                                <td class="px-6 py-4 font-mono text-gray-500">05</td>
+                                <td class="px-6 py-4 font-semibold text-white">Monomark Engineering India Ltd</td>
+                                <td class="px-6 py-4 text-gray-300">JK Cement</td>
+                                <td class="px-6 py-4 text-gray-400">Secmec Consultants Pvt Ltd</td>
+                                <td class="px-6 py-4 text-right"><span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 font-semibold text-xs">500 MT Structure Conveyor</span></td>
+                            </tr>
+                            <tr class="project-row hover:bg-charcoal/80 transition" data-category="industrial">
+                                <td class="px-6 py-4 font-mono text-gray-500">06</td>
+                                <td class="px-6 py-4 font-semibold text-white">BISIL</td>
+                                <td class="px-6 py-4 text-gray-300">Refinery</td>
+                                <td class="px-6 py-4 text-gray-400">Thissun Krrupe</td>
+                                <td class="px-6 py-4 text-right"><span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 font-semibold text-xs">Unit and Piperack</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Highlight Showcase Categories (Clean Industrial SVG Wireframes) -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Clinker Silo Dome Roof -->
+                <div class="bg-obsidian rounded-2xl border border-white/10 overflow-hidden card-glow">
+                    <div class="h-44 bg-gradient-to-b from-steel/60 to-obsidian flex items-center justify-center p-4">
+                        <svg viewBox="0 0 200 120" class="w-full h-full stroke-gold-400 fill-none" stroke-width="1.6">
+                            <ellipse cx="100" cy="85" rx="75" ry="20" stroke-opacity="0.7"/>
+                            <path d="M25,85 Q100,10 175,85" stroke-width="2"/>
+                            <ellipse cx="100" cy="40" rx="18" ry="6"/>
+                            <line x1="100" y1="34" x2="25" y2="85" stroke-opacity="0.5"/>
+                            <line x1="100" y1="34" x2="50" y2="95" stroke-opacity="0.5"/>
+                            <line x1="100" y1="34" x2="75" y2="101" stroke-opacity="0.5"/>
+                            <line x1="100" y1="34" x2="100" y2="105" stroke-opacity="0.5"/>
+                            <line x1="100" y1="34" x2="125" y2="101" stroke-opacity="0.5"/>
+                            <line x1="100" y1="34" x2="150" y2="95" stroke-opacity="0.5"/>
+                            <line x1="100" y1="34" x2="175" y2="85" stroke-opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="p-4 border-t border-white/5">
+                        <h4 class="font-heading font-bold text-white text-sm">Clinker Silo Dome Roof</h4>
+                        <p class="text-xs text-gray-400 mt-1">Tekla 3D radial dome framing &amp; erection drawings.</p>
+                    </div>
+                </div>
+
+                <!-- Transfer Tower -->
+                <div class="bg-obsidian rounded-2xl border border-white/10 overflow-hidden card-glow">
+                    <div class="h-44 bg-gradient-to-b from-steel/60 to-obsidian flex items-center justify-center p-4">
+                        <svg viewBox="0 0 200 120" class="w-full h-full stroke-gold-400 fill-none" stroke-width="1.6">
+                            <rect x="45" y="25" width="55" height="75" stroke-width="2"/>
+                            <line x1="45" y1="50" x2="100" y2="50"/>
+                            <line x1="45" y1="75" x2="100" y2="75"/>
+                            <line x1="45" y1="25" x2="100" y2="50" stroke-opacity="0.5"/>
+                            <line x1="100" y1="50" x2="45" y2="75" stroke-opacity="0.5"/>
+                            <line x1="45" y1="75" x2="100" y2="100" stroke-opacity="0.5"/>
+                            <path d="M100,45 L170,85 L170,100 L100,60 Z" stroke-width="1.8"/>
+                            <line x1="120" y1="57" x2="120" y2="72" stroke-opacity="0.6"/>
+                            <line x1="145" y1="71" x2="145" y2="86" stroke-opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <div class="p-4 border-t border-white/5">
+                        <h4 class="font-heading font-bold text-white text-sm">Transfer Tower</h4>
+                        <p class="text-xs text-gray-400 mt-1">Heavy industrial bracing, platforms &amp; conveyor tie-ins.</p>
+                    </div>
+                </div>
+
+                <!-- PEB Building -->
+                <div class="bg-obsidian rounded-2xl border border-white/10 overflow-hidden card-glow">
+                    <div class="h-44 bg-gradient-to-b from-steel/60 to-obsidian flex items-center justify-center p-4">
+                        <svg viewBox="0 0 200 120" class="w-full h-full stroke-gold-400 fill-none" stroke-width="1.6">
+                            <path d="M30,95 L30,50 L75,25 L120,50 L120,95" stroke-width="2"/>
+                            <path d="M75,25 L165,35 L165,80 L120,95" stroke-opacity="0.8"/>
+                            <path d="M120,50 L165,35" stroke-opacity="0.8"/>
+                            <line x1="55" y1="36" x2="145" y2="44" stroke-opacity="0.4"/>
+                            <line x1="95" y1="36" x2="145" y2="44" stroke-opacity="0.4"/>
+                            <line x1="30" y1="95" x2="120" y2="95" stroke-opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="p-4 border-t border-white/5">
+                        <h4 class="font-heading font-bold text-white text-sm">PEB Building</h4>
+                        <p class="text-xs text-gray-400 mt-1">Pre-engineered portal frames, purlins &amp; warehouse bays.</p>
+                    </div>
+                </div>
+
+                <!-- Conveyor Galleries -->
+                <div class="bg-obsidian rounded-2xl border border-white/10 overflow-hidden card-glow">
+                    <div class="h-44 bg-gradient-to-b from-steel/60 to-obsidian flex items-center justify-center p-4">
+                        <svg viewBox="0 0 200 120" class="w-full h-full stroke-gold-400 fill-none" stroke-width="1.6">
+                            <path d="M20,85 L180,30" stroke-width="2"/>
+                            <path d="M20,100 L180,45" stroke-width="2"/>
+                            <line x1="45" y1="76" x2="45" y2="91"/>
+                            <line x1="75" y1="66" x2="75" y2="81"/>
+                            <line x1="105" y1="56" x2="105" y2="71"/>
+                            <line x1="135" y1="46" x2="135" y2="61"/>
+                            <line x1="165" y1="35" x2="165" y2="50"/>
+                            <line x1="45" y1="91" x2="45" y2="112" stroke-width="2"/>
+                            <line x1="135" y1="61" x2="135" y2="112" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="p-4 border-t border-white/5">
+                        <h4 class="font-heading font-bold text-white text-sm">Conveyor Galleries</h4>
+                        <p class="text-xs text-gray-400 mt-1">Truss galleries, trestle supports &amp; plant interconnects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. EXECUTIVE TEAM DIRECTORY -->
+    <section id="team" class="py-20 bg-obsidian blueprint-bg border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold-500 font-heading font-bold text-xs uppercase tracking-[0.2em]">Our People</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase mt-2">Executive Team</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Manager -->
+                <div class="bg-charcoal p-6 rounded-2xl border border-gold-500/40 card-glow text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gold-500 text-obsidian flex items-center justify-center text-2xl font-display font-bold mb-4">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Manager / MD</span>
+                    <h3 class="font-heading font-bold text-lg text-white mt-2">Jitendra Kashyap</h3>
+                    <p class="text-xs text-gray-400 mt-2">Leadership, Project Oversight &amp; Client Coordination</p>
+                </div>
+
+                <!-- Modelers -->
+                <div class="bg-charcoal p-6 rounded-2xl card-glow text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-steel border border-gold-500/30 text-gold-400 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Modelers (3)</span>
+                    <h3 class="font-heading font-bold text-lg text-white mt-2">Sagar, Ankit &amp; Srinivas</h3>
+                    <p class="text-xs text-gray-400 mt-2">Tekla Structures 3D Modeling &amp; BIM Coordination</p>
+                </div>
+
+                <!-- Detailers -->
+                <div class="bg-charcoal p-6 rounded-2xl card-glow text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-steel border border-gold-500/30 text-gold-400 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Detailers (3)</span>
+                    <h3 class="font-heading font-bold text-lg text-white mt-2">Vishnu, Tushar &amp; Aditya</h3>
+                    <p class="text-xs text-gray-400 mt-2">GA, Shop, Erection &amp; Connection Drawings</p>
+                </div>
+
+                <!-- Checkers -->
+                <div class="bg-charcoal p-6 rounded-2xl card-glow text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-steel border border-gold-500/30 text-gold-400 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Checkers (3)</span>
+                    <h3 class="font-heading font-bold text-lg text-white mt-2">Venkatesh, Sakeena &amp; Anil</h3>
+                    <p class="text-xs text-gray-400 mt-2">QA/QC Verification, RFI Audit &amp; Final Release</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. DELIVERABLES, QA/QC & DATA SECURITY -->
+    <section id="qaqc" class="py-20 bg-charcoal border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-7">
+                <!-- Deliverable List -->
+                <div class="bg-obsidian p-7 rounded-2xl border border-white/10 card-glow">
+                    <div class="flex items-center gap-3 mb-5">
+                        <i class="fa-solid fa-folder-open text-2xl text-gold-500"></i>
+                        <h3 class="font-heading font-bold text-lg text-white uppercase">Deliverable List</h3>
+                    </div>
+                    <p class="text-xs text-gold-400 mb-4 uppercase tracking-wider">As per agreed project timeline</p>
+                    <ul class="space-y-2.5 text-sm text-gray-300">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-angle-right text-gold-500"></i>Model issue for approval</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-angle-right text-gold-500"></i>GA drawings</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-angle-right text-gold-500"></i>Shop drawings</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-angle-right text-gold-500"></i>AB plans</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-angle-right text-gold-500"></i>MTO (Material Take-Off)</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-angle-right text-gold-500"></i>As-built drawings</li>
+                    </ul>
+                </div>
+
+                <!-- QA/QC System -->
+                <div class="bg-obsidian p-7 rounded-2xl border border-white/10 card-glow">
+                    <div class="flex items-center gap-3 mb-5">
+                        <i class="fa-solid fa-list-check text-2xl text-gold-500"></i>
+                        <h3 class="font-heading font-bold text-lg text-white uppercase">QA/QC System</h3>
+                    </div>
+                    <p class="text-xs text-gold-400 mb-4 uppercase tracking-wider">Quality Assurance &amp; Control</p>
+                    <ul class="space-y-2.5 text-sm text-gray-300">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check-double text-gold-500"></i>Multi-level checking procedure</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check-double text-gold-500"></i>Checklist-based drawing approval</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check-double text-gold-500"></i>Standardized templates</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check-double text-gold-500"></i>Revision and document control</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check-double text-gold-500"></i>100% fabrication-ready deliverables</li>
+                    </ul>
+                </div>
+
+                <!-- Health, Safety & Data Security -->
+                <div class="bg-obsidian p-7 rounded-2xl border border-white/10 card-glow">
+                    <div class="flex items-center gap-3 mb-5">
+                        <i class="fa-solid fa-lock text-2xl text-gold-500"></i>
+                        <h3 class="font-heading font-bold text-lg text-white uppercase">Health, Safety &amp; Security</h3>
+                    </div>
+                    <p class="text-xs text-gold-400 mb-4 uppercase tracking-wider">Data Confidentiality First</p>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        We follow strict data confidentiality, secure file transfer systems, and controlled access to project information.
+                    </p>
+                    <div class="p-4 rounded-xl bg-charcoal border border-gold-500/20 text-xs text-gray-400 leading-relaxed">
+                        <i class="fa-solid fa-shield-halved text-gold-500 mr-1.5"></i>
+                        Every client model, drawing package, and specification is handled under strict internal security protocols.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONTACT & FOOTER -->
+    <section id="contact" class="py-20 bg-obsidian border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold-500 font-heading font-bold text-xs uppercase tracking-[0.2em]">Get In Touch</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase mt-2">Request a Quote / Contact</h2>
+                <div class="w-20 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-10">
+                <!-- Contact Details -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-charcoal p-6 rounded-2xl border border-white/10">
+                        <h3 class="font-heading font-bold text-xl text-white mb-6">Commercial &amp; Contact Details</h3>
+                        <div class="space-y-5 text-sm">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs uppercase text-gray-400 font-semibold">Office Address</div>
+                                    <div class="text-gray-200 mt-0.5">Near Water Tank, Bilochpura, Baghpat,<br>Uttar Pradesh - 250606</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs uppercase text-gray-400 font-semibold">Email</div>
+                                    <a href="mailto:ajsteeldetailingengg26@gmail.com" class="text-gold-400 hover:underline mt-0.5 block break-all">ajsteeldetailingengg26@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs uppercase text-gray-400 font-semibold">Contact Number</div>
+                                    <a href="tel:+919997080736" class="text-white font-semibold hover:text-gold-400 mt-0.5 block">+91 9997080736</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Declaration Note -->
+                    <div class="bg-charcoal/60 p-5 rounded-2xl border border-gold-500/20 text-xs text-gray-400 leading-relaxed">
+                        <div class="text-gold-400 font-bold uppercase tracking-wider mb-1.5">Declaration</div>
+                        We hereby confirm that all information provided is true and correct and we are committed to delivering services in line with project specifications and international quality standards.
+                    </div>
+                </div>
+
+                <!-- Interactive RFQ Form -->
+                <div class="lg:col-span-7">
+                    <form id="rfqForm" class="bg-charcoal p-7 sm:p-9 rounded-2xl border border-white/10 shadow-2xl space-y-5">
+                        <h3 class="font-heading font-bold text-xl text-white">Send Project Inquiry / RFQ</h3>
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Full Name *</label>
+                                <input type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Company Name</label>
+                                <input type="text" placeholder="Your Organization" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Email Address *</label>
+                                <input type="email" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Phone Number *</label>
+                                <input type="tel" required placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Project Scope / Message *</label>
+                            <textarea rows="4" required placeholder="Share your tonnage, structural code (AISC/BS/IS/AS/EN), software preference, and timeline..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian font-heading font-bold uppercase tracking-wider hover:from-gold-400 hover:to-gold-500 transition shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Submit RFQ Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#07080A] border-t border-white/10 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-gold-500 text-base">AJ</span>
+                <span>&copy; 2026 AJ Steel Detailing &amp; Engineering. All Rights Reserved.</span>
+            </div>
+            <div class="text-gold-500/80 uppercase tracking-widest font-semibold">Symbol of Trust</div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION (Replaces alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 bg-charcoal border border-gold-500 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
+        <i class="fa-solid fa-circle-check text-gold-500 text-xl"></i>
+        <div>
+            <div class="font-heading font-bold text-sm">Inquiry Submitted!</div>
+            <div class="text-xs text-gray-300">Thank you for contacting AJ Steel Detailing &amp; Engineering. We will respond shortly.</div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Interactive Service Tabs
+        function switchServiceTab(tabName) {
+            document.querySelectorAll('.service-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.service-tab').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-obsidian', 'text-gray-300');
+            });
+            document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('bg-obsidian', 'text-gray-300');
+        }
+
+        // Project Experience Filter
+        function filterProjects(category) {
+            document.querySelectorAll('.proj-filter').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-obsidian', 'text-gray-300');
+            });
+            event.target.classList.add('tab-active');
+            event.target.classList.remove('bg-obsidian', 'text-gray-300');
+
+            document.querySelectorAll('.project-row').forEach(row => {
+                if (category === 'all' || row.dataset.category === category) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // Animated Stats Counter
+        const counters = document.querySelectorAll('.counter');
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 1200;
+                const stepTime = 20;
+                const totalSteps = duration / stepTime;
+                const increment = target / totalSteps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.innerText = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.innerText = Math.ceil(current);
+                    }
+                }, stepTime);
+            });
+        };
+        window.addEventListener('load', animateCounters);
+
+        // RFQ Form Submission with Toast Feedback
+        const rfqForm = document.getElementById('rfqForm');
+        const toast = document.getElementById('toast');
+        rfqForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            toast.classList.remove('hidden');
+            rfqForm.reset();
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4500);
+        });
+    </script>
+</body>
+</html>
